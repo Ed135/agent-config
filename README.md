@@ -42,7 +42,8 @@ Invoke with `/<name>` or let Claude pick them up from the description.
 | `delegation-matrix` | Decide where work runs (inline, subagent, Herdr tab) and with which model/effort. |
 | `herdr` | Control Herdr panes, tabs, and agents. Only when Herdr is mentioned. |
 | `i-have-adhd` | ADHD-friendly output: next action first, numbered steps, state restated, no tangents. Always on via hook; say "stop adhd mode" to pause. From [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT). |
-| `agent-device` | Control iOS, tvOS, macOS and Android apps on devices/simulators: snapshot, tap, type, scroll. Needs the `agent-device` CLI (`npm i -g agent-device`). Copied from the npm package (v0.12.9). |
+| `agent-device` | Control iOS, tvOS, macOS and Android apps on devices/simulators: snapshot, tap, type, scroll. Needs the `agent-device` CLI (`npm i -g agent-device`). From Callstack's [agent-device](https://github.com/callstackincubator/agent-device) npm package (v0.12.9, MIT). |
+| `dogfood` | Exploratory mobile QA with agent-device: bug hunt an iOS/Android app, write a report with screenshots and repro steps. Same source as `agent-device`. |
 | `agent-browser` | Browser automation CLI: navigate, fill forms, screenshot, scrape, test web apps. |
 
 **Cherry-picked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT)**

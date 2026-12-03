@@ -1,6 +1,6 @@
 # claude-config
 
-My global Claude Code setup (`~/.claude`): CLAUDE.md, settings, status line, hooks, output styles, and skills.
+My global coding-agent setup, built for Claude Code and shared with OpenCode and GitHub Copilot CLI. Lives in `~/.claude`: CLAUDE.md, settings, status line, hooks, output styles, and skills.
 
 The repo lives directly in `~/.claude`. `.gitignore` is an allowlist, so sessions, history, caches, plugins, and project memory never get committed.
 
@@ -65,6 +65,18 @@ pstack notes: `swarm` defaults workers to Opus (high effort, fast mode) because 
 
 Not tracked: `skills/synced/` (skills synced from claude.ai, per account).
 
+## Other agents
+
+Skills use the open `SKILL.md` format, so they work beyond Claude Code.
+
+| Agent | Skills | Global rules | Setup |
+| --- | --- | --- | --- |
+| Claude Code | `~/.claude/skills` | `~/.claude/CLAUDE.md` | none |
+| OpenCode | reads `~/.claude/skills` natively | `~/.config/opencode/AGENTS.md`; falls back to `~/.claude/CLAUDE.md` only if that file doesn't exist | none |
+| GitHub Copilot CLI | `~/.copilot/skills` | `~/.copilot/copilot-instructions.md` | `./link-agents.sh` symlinks both to this repo |
+
+Claude Code only: `settings.json`, `statusline.sh`, `hooks/` (including always-on ADHD mode), and `output-styles/` (caveman).
+
 ## Set up a new machine
 
 ```bash
@@ -75,7 +87,7 @@ git fetch origin
 git checkout -f main   # overwrites local copies of tracked files
 ```
 
-Then install the plugin: `/plugin install frontend-design@claude-plugins-official`. `statusline.sh` needs `jq` and `bc`.
+Then install the plugin: `/plugin install frontend-design@claude-plugins-official`. `statusline.sh` needs `jq` and `bc`. Run `~/.claude/link-agents.sh` to share skills and rules with Copilot CLI.
 
 ## Sync
 

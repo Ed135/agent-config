@@ -11,3 +11,4 @@
 !/skills/
 # claude.ai-synced skills are managed by Anthropic and per-account
 /skills/synced/
+!/link-agents.sh

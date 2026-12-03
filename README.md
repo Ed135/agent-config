@@ -18,11 +18,24 @@ git checkout -f main   # overwrites local copies of tracked files
 
 **2. Per agent**
 
-| Agent | Extra setup | Picks up |
-| --- | --- | --- |
-| Claude Code | `/plugin install frontend-design@claude-plugins-official`; `brew install jq` for the status line | everything: skills, `CLAUDE.md`, settings, hooks, output style |
-| OpenCode | none | skills (reads `~/.claude/skills` natively). Rules come from `~/.config/opencode/AGENTS.md`, or `~/.claude/CLAUDE.md` if that file doesn't exist |
-| GitHub Copilot CLI | `~/.claude/link-agents.sh` | skills via `~/.copilot/skills`, rules via `~/.copilot/copilot-instructions.md` (both symlinks) |
+Claude Code (gets everything: skills, `CLAUDE.md`, settings, hooks, output style)
+
+```bash
+claude plugin install frontend-design@claude-plugins-official
+brew install jq   # status line
+```
+
+OpenCode (reads `~/.claude/skills` natively; rules come from `~/.config/opencode/AGENTS.md`, or `~/.claude/CLAUDE.md` if that file doesn't exist)
+
+```bash
+# nothing to do
+```
+
+GitHub Copilot CLI (symlinks `~/.copilot/skills` and `~/.copilot/copilot-instructions.md` to this repo)
+
+```bash
+~/.claude/link-agents.sh
+```
 
 Claude Code only: `settings.json`, `statusline.sh`, `hooks/` (always-on ADHD mode), `output-styles/` (caveman).
 

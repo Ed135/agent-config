@@ -1,8 +1,34 @@
-# claude-config
+# agent-config
 
-My global coding-agent setup, built for Claude Code and shared with OpenCode and GitHub Copilot CLI. Lives in `~/.claude`: CLAUDE.md, settings, status line, hooks, output styles, and skills.
+Global setup for AI coding agents: rules, curated `SKILL.md` skills, and output styles. Works with **Claude Code**, **OpenCode**, and **GitHub Copilot CLI**.
 
-The repo lives directly in `~/.claude`. `.gitignore` is an allowlist, so sessions, history, caches, plugins, and project memory never get committed.
+## Install
+
+All agents share one clone at `~/.claude`.
+
+**1. Clone (every machine)**
+
+```bash
+mkdir -p ~/.claude && cd ~/.claude
+git init -b main
+git remote add origin git@github.com:Ed135/agent-config.git
+git fetch origin
+git checkout -f main   # overwrites local copies of tracked files
+```
+
+**2. Per agent**
+
+| Agent | Extra setup | Picks up |
+| --- | --- | --- |
+| Claude Code | `/plugin install frontend-design@claude-plugins-official`; `brew install jq` for the status line | everything: skills, `CLAUDE.md`, settings, hooks, output style |
+| OpenCode | none | skills (reads `~/.claude/skills` natively). Rules come from `~/.config/opencode/AGENTS.md`, or `~/.claude/CLAUDE.md` if that file doesn't exist |
+| GitHub Copilot CLI | `~/.claude/link-agents.sh` | skills via `~/.copilot/skills`, rules via `~/.copilot/copilot-instructions.md` (both symlinks) |
+
+Claude Code only: `settings.json`, `statusline.sh`, `hooks/` (always-on ADHD mode), `output-styles/` (caveman).
+
+**3. Optional tools some skills need:** `npm i -g agent-browser agent-device`.
+
+`.gitignore` is an allowlist, so sessions, history, caches, plugins, and project memory never get committed.
 
 ## What's in here
 
@@ -64,30 +90,6 @@ Invoke with `/<name>` or let Claude pick them up from the description.
 pstack notes: `swarm` defaults workers to Opus (high effort, fast mode) because `~/.cursor/rules/pstack-models.mdc` doesn't exist, so it can burn tokens. `interrogate`, `how`, and `swarm` read `docs/harness/claude-code.md` to map Cursor tool names to Claude Code.
 
 Not tracked: `skills/synced/` (skills synced from claude.ai, per account).
-
-## Other agents
-
-Skills use the open `SKILL.md` format, so they work beyond Claude Code.
-
-| Agent | Skills | Global rules | Setup |
-| --- | --- | --- | --- |
-| Claude Code | `~/.claude/skills` | `~/.claude/CLAUDE.md` | none |
-| OpenCode | reads `~/.claude/skills` natively | `~/.config/opencode/AGENTS.md`; falls back to `~/.claude/CLAUDE.md` only if that file doesn't exist | none |
-| GitHub Copilot CLI | `~/.copilot/skills` | `~/.copilot/copilot-instructions.md` | `./link-agents.sh` symlinks both to this repo |
-
-Claude Code only: `settings.json`, `statusline.sh`, `hooks/` (including always-on ADHD mode), and `output-styles/` (caveman).
-
-## Set up a new machine
-
-```bash
-cd ~/.claude   # run claude once first if it doesn't exist
-git init -b main
-git remote add origin git@github.com:Ed135/claude-config.git
-git fetch origin
-git checkout -f main   # overwrites local copies of tracked files
-```
-
-Then install the plugin: `/plugin install frontend-design@claude-plugins-official`. `statusline.sh` needs `jq` and `bc`. Run `~/.claude/link-agents.sh` to share skills and rules with Copilot CLI.
 
 ## Sync
 

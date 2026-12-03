@@ -4,6 +4,64 @@ My global Claude Code setup (`~/.claude`): CLAUDE.md, settings, status line, hoo
 
 The repo lives directly in `~/.claude`. `.gitignore` is an allowlist, so sessions, history, caches, plugins, and project memory never get committed.
 
+## What's in here
+
+```
+CLAUDE.md                 global rules for every session
+settings.json             model, effort, theme, output style, hooks, status line, plugins
+statusline.sh             status line: model, tokens, context %, 5h rate limit
+hooks/                    herdr-agent-state.sh (SessionStart hook)
+output-styles/            caveman.md
+skills/                   global skills (table below)
+docs/harness/             pstack adapter doc that some pstack skills link to
+```
+
+### Settings at a glance
+
+| Setting | Value |
+| --- | --- |
+| Model / effort | `opus` / `high` |
+| Output style | `caveman`: short answers, code and paths kept exact |
+| Auto-compact window | `180000` tokens |
+| Plugins | `frontend-design@claude-plugins-official` |
+| Hook | SessionStart runs the herdr hook (no-op unless `HERDR_ENV=1`) |
+
+### CLAUDE.md rules
+
+- No Claude session ID or session URL in PRs, PR comments, or commit messages.
+
+### Skills
+
+Invoke with `/<name>` or let Claude pick them up from the description.
+
+**Mine / tooling**
+
+| Skill | What it does |
+| --- | --- |
+| `ponytail` | Laziest solution that works: YAGNI, stdlib first, minimal diffs. |
+| `delegation-matrix` | Decide where work runs (inline, subagent, Herdr tab) and with which model/effort. |
+| `herdr` | Control Herdr panes, tabs, and agents. Only when Herdr is mentioned. |
+| `agent-browser` | Browser automation CLI: navigate, fill forms, screenshot, scrape, test web apps. |
+
+**Cherry-picked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT)**
+
+| Skill | What it does |
+| --- | --- |
+| `blast-radius` | Before shipping, find what a change could break beyond the diff and prove it's safe by running code. |
+| `interrogate` | Adversarial review: try to break a change or design, find blind spots. |
+| `swarm` | Fan out N parallel workers and merge their results into one report. |
+| `correct` | Find mistakes agents keep repeating in a repo and make them impossible (types, lint, test). |
+| `how` | How does X work, code walkthroughs, where should this live. |
+| `why` | Why it works this way: design rationale, regressions, postmortems, with citations. |
+| `unslop` | Cut AI tells from writing. |
+| `principle-fix-root-causes` | When debugging, fix where it first went wrong, not where it shows. |
+| `principle-prove-it-works` | Verify against the real artifact before saying done. |
+| `principle-attack-the-premise` | When fixes sharing one assumption keep failing, test the assumption. |
+
+pstack notes: `swarm` defaults workers to Opus (high effort, fast mode) because `~/.cursor/rules/pstack-models.mdc` doesn't exist, so it can burn tokens. `interrogate`, `how`, and `swarm` read `docs/harness/claude-code.md` to map Cursor tool names to Claude Code.
+
+Not tracked: `skills/synced/` (skills synced from claude.ai, per account).
+
 ## Set up a new machine
 
 ```bash
@@ -14,15 +72,15 @@ git fetch origin
 git checkout -f main   # overwrites local copies of tracked files
 ```
 
+Then install the plugin: `/plugin install frontend-design@claude-plugins-official`. `statusline.sh` needs `jq` and `bc`.
+
 ## Sync
 
 ```bash
-cd ~/.claude && git pull          # get changes
-cd ~/.claude && git add -A && git commit -m "..." && git push   # share changes
+cd ~/.claude && git pull                                         # get changes
+cd ~/.claude && git add -A && git commit -m "..." && git push    # share changes
 ```
 
-## Notes
+## Adding a skill
 
-- Skills `blast-radius`, `interrogate`, `unslop`, `how`, `why`, `swarm`, `correct`, `principle-*` are cherry-picked from [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT). `docs/harness/claude-code.md` is pstack's adapter, which some of them link to.
-- `hooks/herdr-agent-state.sh` is installed and managed by herdr; it does nothing unless `HERDR_ENV=1`.
-- `statusline.sh` needs `jq` and `bc`.
+Drop a folder with a `SKILL.md` into `skills/`, then commit. It's picked up by new sessions on every synced machine.

@@ -1,0 +1,13 @@
+# Allowlist: ignore everything, then opt in what is shared config.
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/settings.json
+!/statusline.sh
+!/hooks/
+!/output-styles/
+!/docs/
+!/skills/
+# claude.ai-synced skills are managed by Anthropic and per-account
+/skills/synced/

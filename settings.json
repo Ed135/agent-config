@@ -23,7 +23,7 @@
   },
   "extraKnownMarketplaces": {},
   "outputStyle": "caveman",
-  "effortLevel": "high",
+  "effortLevel": "medium",
   "autoCompactWindow": 180000,
   "theme": "dark",
   "switchModelsOnFlag": true,

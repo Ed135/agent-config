@@ -20,7 +20,7 @@ docs/harness/             pstack adapter doc that some pstack skills link to
 
 | Setting | Value |
 | --- | --- |
-| Model / effort | `opus` / `high` |
+| Model / effort | `opus` / `medium` |
 | Output style | `caveman`: short answers, code and paths kept exact |
 | Auto-compact window | `180000` tokens |
 | Plugins | `frontend-design@claude-plugins-official` |

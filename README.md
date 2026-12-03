@@ -10,7 +10,7 @@ The repo lives directly in `~/.claude`. `.gitignore` is an allowlist, so session
 CLAUDE.md                 global rules for every session
 settings.json             model, effort, theme, output style, hooks, status line, plugins
 statusline.sh             status line: model, tokens, context %, 5h rate limit
-hooks/                    herdr-agent-state.sh (SessionStart hook)
+hooks/                    SessionStart hooks: herdr-agent-state.sh, i-have-adhd.sh
 output-styles/            caveman.md
 skills/                   global skills (table below)
 docs/harness/             pstack adapter doc that some pstack skills link to
@@ -24,7 +24,7 @@ docs/harness/             pstack adapter doc that some pstack skills link to
 | Output style | `caveman`: short answers, code and paths kept exact |
 | Auto-compact window | `180000` tokens |
 | Plugins | `frontend-design@claude-plugins-official` |
-| Hook | SessionStart runs the herdr hook (no-op unless `HERDR_ENV=1`) |
+| Hooks | SessionStart: herdr hook (no-op unless `HERDR_ENV=1`); `i-have-adhd.sh` injects the ADHD ruleset into every session |
 
 ### CLAUDE.md rules
 
@@ -41,6 +41,7 @@ Invoke with `/<name>` or let Claude pick them up from the description.
 | `ponytail` | Laziest solution that works: YAGNI, stdlib first, minimal diffs. |
 | `delegation-matrix` | Decide where work runs (inline, subagent, Herdr tab) and with which model/effort. |
 | `herdr` | Control Herdr panes, tabs, and agents. Only when Herdr is mentioned. |
+| `i-have-adhd` | ADHD-friendly output: next action first, numbered steps, state restated, no tangents. Always on via hook; say "stop adhd mode" to pause. From [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT). |
 | `agent-browser` | Browser automation CLI: navigate, fill forms, screenshot, scrape, test web apps. |
 
 **Cherry-picked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT)**
